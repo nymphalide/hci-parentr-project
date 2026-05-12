@@ -1,0 +1,43 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #0a0a14;
+  --foreground: #f0f0f0;
+  --primary: #5B8C85;
+  --primary-foreground: #ffffff;
+  --muted-foreground: rgba(255, 255, 255, 0.5);
+  --border: rgba(255, 255, 255, 0.15);
+  --radius: 1rem;
+
+  /* PARENTR brand colors */
+  --parentr-teal: #5B8C85;
+  --parentr-green: #78A083;
+  --parentr-red: #D97777;
+  --parentr-text: #2D3142;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  html {
+    font-size: var(--font-size);
+  }
+}
